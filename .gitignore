@@ -1,0 +1,10 @@
+**/build/
+.gradle/
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.key

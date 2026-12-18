@@ -1,0 +1,14 @@
+<resources>
+    <color name="tv_bg">#040812</color>
+    <color name="tv_surface">#0B1325</color>
+    <color name="tv_surface_elevated">#121E38</color>
+    <color name="tv_border">#20345B</color>
+    <color name="tv_accent">#38BDF8</color>
+    <color name="tv_emerald">#10B981</color>
+    <color name="tv_violet">#818CF8</color>
+    <color name="tv_success">#22C55E</color>
+    <color name="tv_warning">#F59E0B</color>
+    <color name="tv_danger">#EF4444</color>
+    <color name="tv_text">#F8FAFC</color>
+    <color name="tv_muted">#94A3B8</color>
+</resources>

@@ -1,0 +1,896 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/tv_bg_gradient"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <!-- Cabecalho Widescreen CyberShield -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TV TRADUTOR IA v5.0 — CYBERSHIELD PHILCO 40&quot;"
+                android:textColor="@color/tv_accent"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtHealthBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Auditoria: carregando RAM, 4GB, Keystore e Rede..."
+                android:textColor="@color/tv_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtShieldBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/tv_shield_pill"
+            android:paddingLeft="12dp"
+            android:paddingTop="6dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="6dp"
+            android:text="AES-256-GCM"
+            android:textColor="@color/tv_emerald"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtLiveBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/tv_card_glass"
+            android:paddingLeft="12dp"
+            android:paddingTop="6dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="6dp"
+            android:text="PARADO"
+            android:textColor="@color/tv_warning"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 5 Abas Navegaveis por Controle Remoto (D-Pad) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/tabHome"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/tv_tab_btn"
+            android:focusable="true"
+            android:text="1. Conexao"
+            android:textAllCaps="false"
+            android:textColor="@color/tv_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/tabAudio"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/tv_tab_btn"
+            android:focusable="true"
+            android:text="2. IA &amp; Audio"
+            android:textAllCaps="false"
+            android:textColor="@color/tv_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/tabStyle"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/tv_tab_btn"
+            android:focusable="true"
+            android:text="3. Visual"
+            android:textAllCaps="false"
+            android:textColor="@color/tv_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/tabSecurity"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/tv_tab_btn"
+            android:focusable="true"
+            android:text="4. Seguranca"
+            android:textAllCaps="false"
+            android:textColor="@color/tv_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/tabSystem"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:background="@drawable/tv_tab_btn"
+            android:focusable="true"
+            android:text="5. Presets/4GB"
+            android:textAllCaps="false"
+            android:textColor="@color/tv_text"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Area Principal -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- COLUNA ESQUERDA: CONTEUDO DAS 5 ABAS -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1.28">
+
+            <!-- ABA 1: CONEXAO & PAREAMENTO SEGURO -->
+            <LinearLayout
+                android:id="@+id/panelHome"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/tv_card_glass"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CONEXAO CRIPTOGRAFADA COM O SERVIDOR IA"
+                    android:textColor="@color/tv_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtServerUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/tv_input_bg"
+                    android:hint="ws://192.168.1.100:8765/tv (ou wss://)"
+                    android:inputType="textUri"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/tv_text"
+                    android:textColorHint="@color/tv_muted"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/edtAuthToken"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/tv_input_bg"
+                    android:hint="Chave / Token de Pareamento (exibido no servidor/painel)"
+                    android:inputType="textPassword"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/tv_text"
+                    android:textColorHint="@color/tv_muted"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnDiscover"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Detectar Servidor (LAN)"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnTestOverlay"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Testar Legenda na Tela"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtPermChecklist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="#070E1F"
+                    android:padding="10dp"
+                    android:text="Checklist Philco: verificando permissoes e escudo..."
+                    android:textColor="@color/tv_text"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- ABA 2: IA, AUDIO & DUBLAGEM -->
+            <LinearLayout
+                android:id="@+id/panelAudio"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/tv_card_glass"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IDIOMAS, DSP ANTI-RUIDO E DUBLAGEM TTS"
+                    android:textColor="@color/tv_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleSourceLang"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Origem: Auto"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleTargetLang"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Destino: Portugues"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleAudioSource"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Audio: Interno"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleHighPass"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Anti-Ruido 120Hz: ON"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleVad"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="VAD: Medio (320)"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleGain"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Ganho: 1.0x"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleTts"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Dublagem TTS: OFF"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleTtsRate"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Velocidade TTS: 1.15x"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ABA 3: VISUAL DA LEGENDA -->
+            <LinearLayout
+                android:id="@+id/panelStyle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/tv_card_glass"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ESTILO DE CINEMA, POSICAO E ACESSIBILIDADE"
+                    android:textColor="@color/tv_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleBilingual"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Modo: So Traducao"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnTogglePosition"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Posicao: Base"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleColor"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Cor: Branco"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleOpacity"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Fundo: 78%"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnFontDown"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Fonte -"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnFontUp"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Fonte +"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnPosDown"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Margem -"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnPosUp"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Margem +"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleFontFamily"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Fonte: Sans"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleAutoHide"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Ocultar: 6s"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ABA 4: SEGURANCA, CRIPTOGRAFIA E BLINDAGEM ANTI-HACKER -->
+            <LinearLayout
+                android:id="@+id/panelSecurity"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/tv_card_glass"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CYBERSHIELD — CRIPTOGRAFIA E BLINDAGEM DA TV"
+                    android:textColor="@color/tv_emerald"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleE2ee"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="E2EE AES-256-GCM: ON"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleLanOnly"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Trava Rede Local: ON"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleScreenProtect"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Anti-Captura (FLAG_SECURE): ON"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleZeroLog"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Privacidade Zero-Log: ON"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnRunSecurityAudit"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/tv_btn_secondary"
+                    android:focusable="true"
+                    android:text="Executar Auditoria de Seguranca na TV Philco"
+                    android:textAllCaps="false"
+                    android:textColor="@color/tv_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/txtSecurityReport"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="#060D1D"
+                    android:padding="10dp"
+                    android:text="Auditoria: Keystore hardware ativo | Clique acima para escanear ADB, Proxy e Integridade."
+                    android:textColor="@color/tv_muted"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- ABA 5: PRESETS & OTIMIZACAO 4 GB -->
+            <LinearLayout
+                android:id="@+id/panelSystem"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/tv_card_glass"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PERFIS DE 1 CLIQUE E OTIMIZACAO PHILCO 4 GB"
+                    android:textColor="@color/tv_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnPresetAnime"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Preset: Anime / Bilibili"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnPresetYoutube"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Preset: YouTube / Tech"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnPresetCinema"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Preset: Filmes / IPTV"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleEcoMode"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Economia RAM 4GB: ON"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnToggleBoot"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Auto-Boot: OFF"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnResetDefaults"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_btn_secondary"
+                        android:focusable="true"
+                        android:text="Restaurar Padroes"
+                        android:textAllCaps="false"
+                        android:textColor="@color/tv_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- COLUNA DIREITA FIXA: PREVIEW + ESCUDO + INICIAR/PARAR -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.82"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/tv_card_glass"
+                android:orientation="vertical"
+                android:padding="13dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PREVIEW SEGURO EM TEMPO REAL"
+                    android:textColor="@color/tv_accent"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_weight="1"
+                    android:background="#050A17"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:id="@+id/txtPreviewOrig"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Encrypted stream active (AES-256-GCM)"
+                        android:textColor="#CBD5E1"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/txtPreviewBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#C7060A14"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Legenda Blindada v5.0 pronta na Philco 40&quot;"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtLastSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Cofre Keystore OK • HMAC-SHA256 + AES-256-GCM prontos."
+                    android:textColor="@color/tv_muted"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnStart"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/tv_btn_primary"
+                android:focusable="true"
+                android:text="INICIAR BLINDADO (2o PLANO)"
+                android:textColor="@color/tv_text"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStop"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/tv_btn_danger"
+                android:focusable="true"
+                android:text="PARAR TRADUTOR"
+                android:textColor="@color/tv_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
